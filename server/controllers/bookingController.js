@@ -9,4 +9,5 @@ const generateOTP = () => {
 exports.sendBookingOTP = async (req, res) => {
   const otp = generateOTP();
   await OTP.create({ email: req}) 
+  
 };
