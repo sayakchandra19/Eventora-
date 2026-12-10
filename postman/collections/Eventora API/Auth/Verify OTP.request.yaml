@@ -1,0 +1,13 @@
+$kind: http-request
+method: POST
+url: "{{base_url}}/api/auth/verify-otp"
+order: 3000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "john1@example.com",
+      "otp": "123456"
+    }

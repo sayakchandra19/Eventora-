@@ -1,0 +1,23 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/bookings'
+order: 2000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "eventId": "{{event_id}}",
+      "seats": 2,
+      "otp": "123456"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      try {
+        const data = pm.response.json();
+        const id = data._id || (data.booking && data.booking._id);
+        if (id) pm.collectionVariables.set('booking_id', id);
+      } catch (e) {}

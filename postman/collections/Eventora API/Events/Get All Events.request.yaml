@@ -1,0 +1,14 @@
+$kind: http-request
+name: Get All Events
+method: GET
+url: '{{base_url}}/api/events'
+order: 1000
+queryParams:
+  - key: category
+    value: music
+    disabled: true
+  - key: location
+    value: Delhi
+    disabled: true
+auth:
+  type: noauth

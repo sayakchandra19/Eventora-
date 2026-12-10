@@ -1,0 +1,4 @@
+$kind: http-request
+method: POST
+url: '{{base_url}}/api/bookings/send-otp'
+order: 1000

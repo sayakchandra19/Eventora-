@@ -1,5 +1,6 @@
-# Dependencies
+# Dependencies & build outputs
 node_modules/
+dist/
 
 # Environment variables & secrets
 .env

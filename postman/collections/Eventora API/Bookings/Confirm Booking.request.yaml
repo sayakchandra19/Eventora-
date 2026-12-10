@@ -1,0 +1,15 @@
+$kind: http-request
+method: PUT
+url: '{{base_url}}/api/bookings/:id/confirm'
+order: 4000
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: '{{booking_id}}'
+body:
+  type: json
+  content: |-
+    {
+      "paymentStatus": "paid"
+    }

@@ -1,0 +1,16 @@
+$kind: http-request
+method: PUT
+url: '{{base_url}}/api/events/:id'
+order: 4000
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: '{{event_id}}'
+body:
+  type: json
+  content: |-
+    {
+      "title": "Summer Music Fest (Updated)",
+      "ticketPrice": 599
+    }

@@ -3,6 +3,7 @@ const router = express.Router();
 
 const { protect, admin } = require("../middleware/auth");
 const {
+  getAllBookings,
   createBooking,
   sendOTP,
   getMyBookings,
@@ -10,6 +11,7 @@ const {
   cancelBooking,
 } = require('../controllers/bookingController.js');
 
+router.get('/', protect, admin, getAllBookings);
 router.post('/', protect, createBooking);
 router.post('/send-otp', protect, sendOTP);
 router.get('/my', protect, getMyBookings);

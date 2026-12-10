@@ -1,0 +1,8 @@
+$kind: http-request
+method: GET
+url: '{{base_url}}/api/auth/verify-token'
+order: 7000
+auth:
+  type: bearer
+  credentials:
+    token: '{{token}}'

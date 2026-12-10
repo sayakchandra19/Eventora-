@@ -1,0 +1,7 @@
+$kind: http-request
+method: DELETE
+url: '{{base_url}}/api/events/:id'
+order: 5000
+pathVariables:
+  - key: id
+    value: '{{event_id}}'

@@ -1,0 +1,21 @@
+$kind: http-request
+method: POST
+url: "{{base_url}}/api/auth/login"
+order: 2000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "john1@example.com",
+      "password": "Password123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      try {
+        const data = pm.response.json();
+        if (data.token) pm.collectionVariables.set('token', data.token);
+      } catch (e) {}
+    language: text/javascript

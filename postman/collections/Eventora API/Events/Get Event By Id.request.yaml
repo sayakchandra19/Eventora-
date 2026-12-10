@@ -1,0 +1,10 @@
+$kind: http-request
+name: Get Event By Id
+method: GET
+url: '{{base_url}}/api/events/:id'
+order: 2000
+pathVariables:
+  - key: id
+    value: '{{event_id}}'
+auth:
+  type: noauth

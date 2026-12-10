@@ -122,10 +122,29 @@ exports.confirmBooking = async (req, res) => {
   });
 };
 
+exports.getAllBookings = async (_req, res) => {
+  try {
+    const bookings = await Booking.find({})
+      .populate("user", "name email role")
+      .populate("event", "title date location venue price catagory")
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      count: bookings.length,
+      bookings,
+    });
+  } catch (error) {
+    console.error("Error fetching all bookings:", error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to retrieve bookings",
+    });
+  }
+};
+
 exports.getMyBookings = async (req, res) => {
-  const bookings = await Booking.find({ user: req.user.id }).populate(
-    "eventId",
-  );
+  const bookings = await Booking.find({ user: req.user.id }).populate("event");
   res.json({
     bookings,
   });
